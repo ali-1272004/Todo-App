@@ -1,0 +1,126 @@
+/* MAIN CARD */
+.todo-card {
+  background: linear-gradient(145deg, #001a38, #002147) !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(210,180,140,0.25) !important;
+  box-shadow: 
+    0 10px 35px rgba(0,0,0,0.45),
+    inset 0 1px 0 rgba(255,255,255,0.04) !important;
+  backdrop-filter: blur(8px) !important;
+  transition: all .35s ease !important;
+}
+
+.todo-card:hover {
+  transform: translateY(-6px) scale(1.01) !important;
+  box-shadow:
+    0 25px 55px rgba(0,0,0,0.55),
+    0 0 15px rgba(210,180,140,0.35) !important;
+}
+
+/* HEADER TITLE */
+.todo-card__header-title {
+  color: #d2b48c !important;
+  letter-spacing: 2px !important;
+  font-weight: 800 !important;
+  text-shadow: 0 0 10px rgba(210,180,140,0.4) !important;
+}
+
+/* DIVIDER */
+.todo-card__divider {
+  border-color: rgba(210,180,140,0.5) !important;
+  margin-top: 10px !important;
+  margin-bottom: 10px !important;
+}
+
+/* FILTER GROUP */
+.todo-card__filters {
+  gap: 10px !important;
+}
+
+/* FILTER BUTTON */
+.todo-card__filter-button {
+  color: #d2b48c !important;
+  border: 1px solid rgba(210,180,140,0.3) !important;
+  background: rgba(255,255,255,0.03) !important;
+  border-radius: 10px !important;
+  padding: 8px 18px !important;
+  transition: all .3s ease !important;
+}
+
+/* FILTER HOVER */
+.todo-card__filter-button:hover {
+  background: rgba(210,180,140,0.15) !important;
+  box-shadow: 0 0 10px rgba(210,180,140,0.6) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* ACTIVE FILTER */
+.Mui-selected.todo-card__filter-button {
+  background: #d2b48c !important;
+  color: #002147 !important;
+  font-weight: bold !important;
+  box-shadow: 0 0 12px rgba(210,180,140,0.9) !important;
+}
+
+/* TODO LIST */
+.todo-card__list {
+  margin-top: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 15px !important;
+}
+
+/* FOOTER */
+.todo-card__footer {
+  border-top: 1px solid rgba(210,180,140,0.2) !important;
+  background: rgba(0,0,0,0.15) !important;
+}
+
+/* INPUT FIELD */
+.todo-card__footer-input .MuiOutlinedInput-root {
+  color: white !important;
+  border-radius: 10px !important;
+}
+
+.todo-card__footer-input .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(210,180,140,0.4) !important;
+}
+
+.todo-card__footer-input:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #d2b48c !important;
+}
+
+.todo-card__footer-input .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #d2b48c !important;
+  box-shadow: 0 0 8px rgba(210,180,140,0.6) !important;
+}
+
+.todo-card__footer-input label {
+  color: rgba(255,255,255,0.6) !important;
+}
+
+.todo-card__footer-input label.Mui-focused {
+  color: #d2b48c !important;
+}
+
+/* ADD BUTTON */
+.todo-card__footer-button {
+  background: linear-gradient(135deg,#d2b48c,#c19a6b) !important;
+  color: #002147 !important;
+  font-weight: bold !important;
+  border-radius: 10px !important;
+  transition: all .3s ease !important;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4) !important;
+}
+
+.todo-card__footer-button:hover {
+  transform: translateY(-3px) scale(1.03) !important;
+  box-shadow: 
+    0 10px 25px rgba(0,0,0,0.5),
+    0 0 15px rgba(210,180,140,0.8) !important;
+}
+
+/* BUTTON CLICK EFFECT */
+.todo-card__footer-button:active {
+  transform: scale(.96) !important;
+}
