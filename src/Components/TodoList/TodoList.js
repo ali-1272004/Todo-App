@@ -12,9 +12,9 @@ import ToggleButtonGroup from "@mui/material/ToggleButtonGroup";
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 
-import {useState} from "react"
+import {useState,useContext,useEffect} from "react"
 import { TodosContext } from "../../Contexts/TodosContext";
-import { useContext } from "react";
+
 
 import "./TodoList.css";
 import Todo from "../Todo/Todo";
@@ -26,10 +26,36 @@ import { v4 as uuidv4 } from "uuid";
 export default function TodoList() {
   const {todos,setTodos} = useContext(TodosContext)
   const [todoTitle,setTodoTitle] = useState("") 
-  const todosJsx = todos.map((todo)=>{
+  const [todosType,setTodosType] = useState("all")
+  const completedTodos = todos.filter((t)=>{
+    return t.completed
+  })
+  const unCompletedTodos = todos.filter((t)=>{
+    return !t.completed
+  })
+  function changeTodosType(e){
+    setTodosType(e.target.value)
+  }
+  let filteredTodos = todos
+  if(todosType === "completed"){
+    filteredTodos = completedTodos
+  } else if(todosType === "unCompleted"){
+    filteredTodos = unCompletedTodos
+  } else {
+    filteredTodos = todos
+  }
+  const todosJsx = filteredTodos.map((todo)=>{
     return <Todo key={todo.id} todo={todo}/>
   })
   
+  // useEffect for handling localStorage
+  useEffect(()=>{
+    const storedTodos = localStorage.getItem("todos")
+    if(storedTodos){
+      setTodos(JSON.parse(storedTodos))
+    }
+  },[])
+
   function handleAddClick(){
     let newTodo = {
       id: uuidv4(),
@@ -37,7 +63,9 @@ export default function TodoList() {
       desc: "",
       completed:false
     }
-    setTodos([...todos,newTodo])
+    const updatedTodos = [...todos,newTodo]
+    setTodos(updatedTodos)
+    localStorage.setItem("todos",JSON.stringify(updatedTodos))
     setTodoTitle("")
   }
   
@@ -47,7 +75,7 @@ export default function TodoList() {
       <Container maxWidth="md">
         <Card
           className="todo-card"
-          sx={{ minWidth: 275, borderRadius: "16px" }}
+          sx={{ minWidth: 275, borderRadius: "16px", height: "95vh",overflowY:"auto"}}
         >
           <CardContent className="todo-card__content">
             <Typography
@@ -69,6 +97,9 @@ export default function TodoList() {
             {/* filter buttons */}
             <ToggleButtonGroup
               className="todo-card__filters"
+              value={todosType}
+              // exclusive
+              onChange={changeTodosType}
               style={{
                 marginTop: "20px",
                 display: "flex",
@@ -76,17 +107,17 @@ export default function TodoList() {
                 alignContent: "center",
               }}
             >
-              <ToggleButton value="All" className="todo-card__filter-button">
+              <ToggleButton value="all" className="todo-card__filter-button">
                 All
               </ToggleButton>
               <ToggleButton
-                value="Success"
+                value="completed"
                 className="todo-card__filter-button"
               >
                 Success
               </ToggleButton>
               <ToggleButton
-                value="Unfinished"
+                value="unCompleted"
                 className="todo-card__filter-button"
               >
                 Unfinished
@@ -135,10 +166,11 @@ export default function TodoList() {
                 <Button
                   variant="contained"
                   sx={{ padding: "15px", width: "100%" }}
-                  className="todo-card__footer-button"
+                  className={todoTitle.trim() === "" ? "todo-card__footer-button-disabled" : "todo-card__footer-button"}
                   onClick={()=>{
                     handleAddClick()
                   }}
+                  disabled={todoTitle.trim() === ""}
                 >
                   Add Todo
                 </Button>

@@ -73,6 +73,38 @@
   color: #4caf50 !important;
   border-color: #4caf50 !important;
   box-shadow: 0 0 10px rgba(76, 175, 80, 0.7) !important;
+  transform: translateY(-3px) scale(1.1) !important;
+}
+/* CHECKED BUTTON (BASE) */
+.todo-card__action--checked {
+  position: relative !important;
+  color: #4caf50 !important;
+  border: 1px solid rgba(76, 175, 80, 0.6) !important;
+  background: rgba(76, 175, 80, 0.12) !important;
+  transform: scale(1.05) !important;
+
+  box-shadow:
+    0 0 10px rgba(76, 175, 80, 0.7),
+    0 0 20px rgba(210, 180, 140, 0.3) !important;
+
+  transition: all 0.3s ease !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+/* ICON INSIDE */
+.todo-card__action--checked svg {
+  filter: drop-shadow(0 0 6px rgba(76,175,80,0.8)) !important;
+}
+
+/* HOVER ON CHECKED */
+.todo-card__action--checked:hover {
+  transform: scale(1.12) translateY(-3px) !important;
+
+  box-shadow:
+    0 0 15px rgba(76, 175, 80, 0.9),
+    0 0 25px rgba(210, 180, 140, 0.5) !important;
+
+  background: rgba(76, 175, 80, 0.18) !important;
 }
 /* EDIT BUTTON */
 .todo-card__action--edit:hover {
@@ -86,4 +118,111 @@
   color: #ff4d4d !important;
   border-color: #ff4d4d !important;
   box-shadow: 0 0 10px rgba(255, 77, 77, 0.7) !important;
+}
+
+
+
+/* DIALOG PAPER (MAIN CONTAINER) */
+.MuiDialog-paper {
+  background: linear-gradient(145deg, #001a38, #002147) !important;
+  color: white !important;
+  border-radius: 20px !important;
+  border: 1px solid rgba(210,180,140,0.25) !important;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.6),
+    0 0 20px rgba(210,180,140,0.2) !important;
+  backdrop-filter: blur(10px) !important;
+  overflow: hidden !important;
+  transition: all .3s ease !important;
+}
+
+/* TITLE */
+.MuiDialogTitle-root {
+  color: #d2b48c !important;
+  font-weight: bold !important;
+  letter-spacing: 1px !important;
+  text-align: center !important;
+  text-shadow: 0 0 10px rgba(210,180,140,0.5) !important;
+}
+
+/* CONTENT TEXT */
+.MuiDialogContentText-root {
+  color: rgba(255,255,255,0.7) !important;
+  text-align: center !important;
+}
+
+/* ACTIONS AREA */
+.MuiDialogActions-root {
+  padding: 16px !important;
+  display: flex !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+
+/* BUTTON BASE */
+.MuiDialogActions-root button {
+  border-radius: 10px !important;
+  padding: 8px 20px !important;
+  transition: all .3s ease !important;
+}
+
+/* CLOSE BUTTON */
+.MuiDialogActions-root button:first-child {
+  color: #d2b48c !important;
+  border: 1px solid rgba(210,180,140,0.4) !important;
+  background: transparent !important;
+}
+
+.MuiDialogActions-root button:first-child:hover {
+  background: rgba(210,180,140,0.15) !important;
+  box-shadow: 0 0 10px rgba(210,180,140,0.6) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* CONFIRM BUTTON */
+.MuiDialogActions-root button:last-child {
+  background: linear-gradient(135deg,#d2b48c,#c19a6b) !important;
+  color: #002147 !important;
+  font-weight: bold !important;
+}
+
+.MuiDialogActions-root button:last-child:hover {
+  transform: translateY(-3px) scale(1.05) !important;
+  box-shadow:
+    0 10px 25px rgba(0,0,0,0.5),
+    0 0 15px rgba(210,180,140,0.8) !important;
+}
+
+/* INPUT FIELDS (UPDATE DIALOG) */
+.todo-card__update-input .MuiOutlinedInput-root {
+  color: white !important;
+  border-radius: 10px !important;
+}
+
+.todo-card__update-input .MuiOutlinedInput-notchedOutline {
+  border-color: rgba(210,180,140,0.4) !important;
+}
+
+.todo-card__update-input:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #d2b48c !important;
+}
+
+.todo-card__update-input .Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #d2b48c !important;
+  box-shadow: 0 0 10px rgba(210,180,140,0.6) !important;
+}
+
+/* LABEL */
+.todo-card__update-input label {
+  color: rgba(255,255,255,0.6) !important;
+}
+
+.todo-card__update-input label.Mui-focused {
+  color: #d2b48c !important;
+}
+
+/* BACKDROP (BACKGROUND BLUR) */
+.MuiBackdrop-root {
+  backdrop-filter: blur(6px) !important;
+  background-color: rgba(0,0,0,0.6) !important;
 }

@@ -8,6 +8,12 @@
     inset 0 1px 0 rgba(255,255,255,0.04) !important;
   backdrop-filter: blur(8px) !important;
   transition: all .35s ease !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.todo-card .MuiCardContent-root {
+  flex-grow: 1 !important;
 }
 
 .todo-card:hover {
@@ -120,7 +126,53 @@
     0 0 15px rgba(210,180,140,0.8) !important;
 }
 
+.todo-card__footer-button-disabled {
+  background: rgba(210, 180, 140, 0.671) !important;
+  color: rgba(0, 33, 71, 0.756) !important;
+  border-radius: 10px !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+}
+
 /* BUTTON CLICK EFFECT */
 .todo-card__footer-button:active {
   transform: scale(.96) !important;
+}
+
+ /* scroll */
+/* SCROLLBAR WIDTH */
+.todo-card::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* TRACK (background) */
+.todo-card::-webkit-scrollbar-track {
+  background: rgba(0, 33, 71, 0.6) !important;
+  border-radius: 10px;
+}
+
+/* THUMB (the draggable part) */
+.todo-card::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    #d2b48c,
+    #b89666
+  ) !important;
+
+  border-radius: 10px;
+  border: 2px solid rgba(0, 33, 71, 0.8);
+  box-shadow: 0 0 8px rgba(210,180,140,0.5);
+  transition: all 0.3s ease;
+}
+
+/* HOVER EFFECT */
+.todo-card::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    #e6c79c,
+    #d2b48c
+  ) !important;
+  box-shadow:
+    0 0 12px rgba(210,180,140,0.9),
+    0 0 20px rgba(210,180,140,0.5);
 }
