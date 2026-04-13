@@ -2,7 +2,7 @@
 import './App.css';
 import TodoList from "./Components/TodoList/TodoList"
 import {createTheme} from '@mui/material/styles'
-import { v4 as uuidv4 } from "uuid";
+// import { v4 as uuidv4 } from "uuid";
 
 
 import { TodosContext } from './Contexts/TodosContext';
@@ -14,29 +14,29 @@ const theme = createTheme({
   }
 })
 
-const initTodos = [
-  {
-    id: uuidv4(),
-    title: "React Course",
-    desc: "Learn React fundamentals",
-    completed: false,
-  },
-  {
-    id: uuidv4(),
-    title: "Jonas Course",
-    desc: "Learn Node js fundamentals",
-    completed: false,
-  },
-  {
-    id: uuidv4(),
-    title: "Algorithms and Data Structures Course",
-    desc: "Learn fundamentals of programming",
-    completed: false,
-  },
-];
+// const initTodos = [
+//   {
+//     id: uuidv4(),
+//     title: "React Course",
+//     desc: "Learn React fundamentals",
+//     completed: false,
+//   },
+//   {
+//     id: uuidv4(),
+//     title: "Jonas Course",
+//     desc: "Learn Node js fundamentals",
+//     completed: false,
+//   },
+//   {
+//     id: uuidv4(),
+//     title: "Algorithms and Data Structures Course",
+//     desc: "Learn fundamentals of programming",
+//     completed: false,
+//   },
+// ];
 
 function App() {
-  const [todos,setTodos] = useState(initTodos)
+  const [todos,setTodos] = useState([])
   return (
     <themeProvider theme={theme}>
       <div className="App">

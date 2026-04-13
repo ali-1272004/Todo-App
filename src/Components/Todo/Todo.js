@@ -7,26 +7,13 @@ import IconButton from "@mui/material/IconButton";
 import CheckIcon from "@mui/icons-material/Check";
 import ModeEditOutlineOutlinedIcon from "@mui/icons-material/ModeEditOutlineOutlined";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
-import TextField from "@mui/material/TextField";
-// Dialog
-import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
-import DialogActions from "@mui/material/DialogActions";
-import DialogContent from "@mui/material/DialogContent";
-import DialogContentText from "@mui/material/DialogContentText";
-import DialogTitle from "@mui/material/DialogTitle";
-// => end Dialog
 
-import { useState } from "react";
-import { useContext } from "react";
+import { useState,useContext } from "react";
 import { TodosContext } from "../../Contexts/TodosContext";
 
-export default function Todo({ todo }) {
-  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
-  const [showUpdateDialog, setShowUpdateDialog] = useState(false);
-  const [updatedTodo, setUpdatedTodo] = useState({ ...todo });
+export default function Todo({ todo, handleDeleteOpen,handleUpdateOpen }) {
   const { todos, setTodos } = useContext(TodosContext);
-  
+  const [updatedTodo, setUpdatedTodo] = useState(todo);
   // Event Handler
   function handleCheck() {
     let updatedTodos = todos.map((t) => {
@@ -36,110 +23,17 @@ export default function Todo({ todo }) {
       return t;
     });
     setTodos(updatedTodos);
-    localStorage.setItem("todos",JSON.stringify(updatedTodos))
-  }
-
-  function handleDeleteDialogClose() {
-    setShowDeleteDialog(false);
+    localStorage.setItem("todos", JSON.stringify(updatedTodos));
   }
   function handleDeleteClick() {
-    setShowDeleteDialog(true);
-  }
-  function handleDeleteTodo() {
-    const newTodos = todos.filter((t) => t.id !== todo.id);
-    setTodos(newTodos);
-    localStorage.setItem("todos",JSON.stringify(newTodos))
-  }
-
-  function handleUpdateDialogClose() {
-    setShowUpdateDialog(false);
+    handleDeleteOpen(todo);
   }
   function handleUpdateClick() {
-    setShowUpdateDialog(true);
-  }
-  function handleUpdateTodo() {
-    const newTodos = todos.map((t) => {
-      if (t.id === todo.id) {
-        return { ...t, title: updatedTodo.title, desc: updatedTodo.desc };
-      }
-      return t;
-    });
-    setTodos(newTodos);
-    setShowUpdateDialog(false);
-    localStorage.setItem("todos",JSON.stringify(newTodos))
+    handleUpdateOpen(todo)
   }
   // == Event Handler ==
   return (
     <>
-      {/* Delete Dialog */}
-      <Dialog
-        open={showDeleteDialog}
-        onClose={handleDeleteDialogClose}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-        role="alertdialog"
-      >
-        <DialogTitle id="alert-dialog-title">
-          {"Are you sure You Want to Delete This Todo?"}
-        </DialogTitle>
-        <DialogContent>
-          <DialogContentText id="alert-dialog-description">
-            you can not return back after this action
-          </DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleDeleteDialogClose} autoFocus>
-            Close
-          </Button>
-          <Button onClick={handleDeleteTodo}>Delete</Button>
-        </DialogActions>
-      </Dialog>
-      {/* end Delete Dialog */}
-
-      {/* start update dialog */}
-      <Dialog
-        open={showUpdateDialog}
-        onClose={handleUpdateDialogClose}
-        aria-labelledby="alert-dialog-title"
-        aria-describedby="alert-dialog-description"
-        role="alertdialog"
-      >
-        <DialogTitle id="alert-dialog-title">
-          {"Are you sure You Want to Delete This Todo?"}
-        </DialogTitle>
-        <DialogContent>
-          <TextField
-            id="outlined-basic"
-            label="Todo Title"
-            variant="outlined"
-            color="black"
-            style={{ width: "100%", marginTop: "10px", color: "black" }}
-            className="todo-card__update-input"
-            value={updatedTodo.title}
-            onChange={(e) => {
-              setUpdatedTodo({ ...updatedTodo, title: e.target.value });
-            }}
-          />
-          <TextField
-            id="outlined-basic"
-            label="Todo Description"
-            variant="outlined"
-            style={{ width: "100%", marginTop: "10px", color: "black" }}
-            className="todo-card__update-input"
-            value={updatedTodo.desc}
-            onChange={(e) => {
-              setUpdatedTodo({ ...updatedTodo, desc: e.target.value });
-            }}
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={handleUpdateDialogClose} autoFocus>
-            Close
-          </Button>
-          <Button onClick={handleUpdateTodo}>Update</Button>
-        </DialogActions>
-      </Dialog>
-      {/* end update dialog */}
       <Card
         className="todo-card"
         sx={{ minWidth: 275, borderRadius: "16px", marginTop: "20px" }}
@@ -151,7 +45,10 @@ export default function Todo({ todo }) {
                 gutterBottom
                 variant="h5"
                 component="h2"
-                sx={{ fontWeight: "bold" ,textDecoration: todo.completed? "line-through" : "none",}}
+                sx={{
+                  fontWeight: "bold",
+                  textDecoration: todo.completed ? "line-through" : "none",
+                }}
                 className="todo-card__title"
               >
                 {todo.title}
