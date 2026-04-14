@@ -1,0 +1,46 @@
+/* SNACKBAR POSITION (optional tweak) */
+.MuiSnackbar-root {
+  bottom: 20px !important;
+}
+
+/* ALERT BOX */
+.MuiAlert-root {
+  background: linear-gradient(145deg, #001a38, #002147) !important;
+  color: white !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(210,180,140,0.3) !important;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.5),
+    0 0 10px rgba(210,180,140,0.2) !important;
+
+  backdrop-filter: blur(8px) !important;
+  padding: 12px 18px !important;
+}
+
+/* SUCCESS STATE (green + gold mix) */
+.MuiAlert-filledSuccess {
+  background: linear-gradient(
+    135deg,
+    rgba(76,175,80,0.9),
+    rgba(0,33,71,0.95)
+  ) !important;
+
+  border: 1px solid rgba(76,175,80,0.6) !important;
+
+  box-shadow:
+    0 0 10px rgba(76,175,80,0.7),
+    0 0 20px rgba(210,180,140,0.3) !important;
+}
+
+/* ICON */
+.MuiAlert-icon {
+  color: #d2b48c !important;
+  filter: drop-shadow(0 0 6px rgba(210,180,140,0.6)) !important;
+}
+
+/* TEXT */
+.MuiAlert-message {
+  font-weight: 500 !important;
+  letter-spacing: 0.5px !important;
+}

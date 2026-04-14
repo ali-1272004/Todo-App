@@ -8,12 +8,13 @@ import CheckIcon from "@mui/icons-material/Check";
 import ModeEditOutlineOutlinedIcon from "@mui/icons-material/ModeEditOutlineOutlined";
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
 
-import { useState,useContext } from "react";
+import { useContext } from "react";
 import { TodosContext } from "../../Contexts/TodosContext";
+import { SnackbarContext } from "../../Contexts/SnackbarContext";
 
 export default function Todo({ todo, handleDeleteOpen,handleUpdateOpen }) {
   const { todos, setTodos } = useContext(TodosContext);
-  const [updatedTodo, setUpdatedTodo] = useState(todo);
+  const {handleShowHideSnackbar} = useContext(SnackbarContext)
   // Event Handler
   function handleCheck() {
     let updatedTodos = todos.map((t) => {
@@ -24,6 +25,7 @@ export default function Todo({ todo, handleDeleteOpen,handleUpdateOpen }) {
     });
     setTodos(updatedTodos);
     localStorage.setItem("todos", JSON.stringify(updatedTodos));
+    handleShowHideSnackbar(todo.completed ? "Todo Marked as Compeleted" : "Todo Marked as Incompleted")
   }
   function handleDeleteClick() {
     handleDeleteOpen(todo);

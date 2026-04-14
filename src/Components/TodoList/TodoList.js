@@ -18,8 +18,10 @@ import DialogContent from "@mui/material/DialogContent";
 import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 // => end Dialog
+
 import { useState, useContext, useEffect, useMemo } from "react";
 import { TodosContext } from "../../Contexts/TodosContext";
+import { SnackbarContext } from "../../Contexts/SnackbarContext";
 
 import "./TodoList.css";
 import Todo from "../Todo/Todo";
@@ -28,6 +30,7 @@ import { v4 as uuidv4 } from "uuid";
 
 export default function TodoList() {
   const { todos, setTodos } = useContext(TodosContext);
+  const { handleShowHideSnackbar} = useContext(SnackbarContext)
   const [dialogTodo, setDialogTodo] = useState(null);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [showUpdateDialog, setShowUpdateDialog] = useState(false);
@@ -72,6 +75,7 @@ export default function TodoList() {
     setTodos(updatedTodos);
     localStorage.setItem("todos", JSON.stringify(updatedTodos));
     setTodoTitle("");
+    handleShowHideSnackbar("Todo Added Successfully")
   }
 
   // delete and update handlers
@@ -87,6 +91,7 @@ export default function TodoList() {
     setTodos(newTodos);
     localStorage.setItem("todos", JSON.stringify(newTodos));
     setShowDeleteDialog(false);
+    handleShowHideSnackbar("Todo Deleted Successfully")
   }
   function handleUpdateDialogClose() {
     setShowUpdateDialog(false);
@@ -106,6 +111,7 @@ export default function TodoList() {
     setTodos(newTodos);
     setShowUpdateDialog(false);
     localStorage.setItem("todos", JSON.stringify(newTodos));
+    handleShowHideSnackbar("Todo Updated Successfully")
   }
   // == end delete and update handlers ==
   const todosJsx = filteredTodos.map((todo) => {
