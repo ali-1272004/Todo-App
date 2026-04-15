@@ -16,8 +16,9 @@ export const SnackbarProvider = ({ children }) => {
   }
   return (
     <>
-      <MySnackbar open={open} message={message} />
+      
       <SnackbarContext.Provider value={{ handleShowHideSnackbar }}>
+        <MySnackbar open={open} message={message} />
         {children}
       </SnackbarContext.Provider>
       ;
