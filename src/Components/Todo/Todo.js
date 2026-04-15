@@ -10,11 +10,11 @@ import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined
 
 import { useContext } from "react";
 import { TodosContext } from "../../Contexts/TodosContext";
-import { SnackbarContext } from "../../Contexts/SnackbarContext";
+import { useSnackbar } from "../../Contexts/SnackbarContext";
 
 export default function Todo({ todo, handleDeleteOpen,handleUpdateOpen }) {
   const { todos, setTodos } = useContext(TodosContext);
-  const {handleShowHideSnackbar} = useContext(SnackbarContext)
+  const {handleShowHideSnackbar} = useSnackbar()
   // Event Handler
   function handleCheck() {
     let updatedTodos = todos.map((t) => {

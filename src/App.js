@@ -4,9 +4,9 @@ import { createTheme } from "@mui/material/styles";
 // import { v4 as uuidv4 } from "uuid";
 
 import { TodosContext } from "./Contexts/TodosContext";
-import { SnackbarContext } from "./Contexts/SnackbarContext";
+import { SnackbarProvider } from "./Contexts/SnackbarContext";
 import { useState } from "react";
-import MySnackbar from "./Components/MySnackbar/MySnackbar";
+
 
 const theme = createTheme({
   typography: {
@@ -37,26 +37,18 @@ const theme = createTheme({
 
 function App() {
   const [todos, setTodos] = useState([]);
-  const [open, setOpen] = useState(false);
-  const [message,setMessage] = useState("")
-  // handlers
-  function handleShowHideSnackbar(message) {
-    setOpen(true);
-    setMessage(message)
-    setTimeout(() => {
-      setOpen(false);
-    }, 2000);
-  }
+
+  
   return (
     <themeProvider theme={theme}>
-      <SnackbarContext.Provider value={{ handleShowHideSnackbar }}>
+      <SnackbarProvider>
         <div className="App">
-          <MySnackbar open={open} message = {message}/>
+          
           <TodosContext.Provider value={{ todos, setTodos }}>
             <TodoList />
           </TodosContext.Provider>
         </div>
-      </SnackbarContext.Provider>
+      </SnackbarProvider>
     </themeProvider>
   );
 }

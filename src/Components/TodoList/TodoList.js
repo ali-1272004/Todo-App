@@ -21,7 +21,7 @@ import DialogTitle from "@mui/material/DialogTitle";
 
 import { useState, useContext, useEffect, useMemo } from "react";
 import { TodosContext } from "../../Contexts/TodosContext";
-import { SnackbarContext } from "../../Contexts/SnackbarContext";
+import { useSnackbar } from "../../Contexts/SnackbarContext";
 
 import "./TodoList.css";
 import Todo from "../Todo/Todo";
@@ -30,7 +30,7 @@ import { v4 as uuidv4 } from "uuid";
 
 export default function TodoList() {
   const { todos, setTodos } = useContext(TodosContext);
-  const { handleShowHideSnackbar} = useContext(SnackbarContext)
+  const { handleShowHideSnackbar} = useSnackbar()
   const [dialogTodo, setDialogTodo] = useState(null);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
   const [showUpdateDialog, setShowUpdateDialog] = useState(false);
