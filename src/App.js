@@ -3,10 +3,9 @@ import TodoList from "./Components/TodoList/TodoList";
 import { createTheme } from "@mui/material/styles";
 // import { v4 as uuidv4 } from "uuid";
 
-import { TodosContext } from "./Contexts/TodosContext";
+import { TodosProvider } from "./Contexts/TodosContext";
 import { SnackbarProvider } from "./Contexts/SnackbarContext";
 import { useState } from "react";
-
 
 const theme = createTheme({
   typography: {
@@ -36,19 +35,15 @@ const theme = createTheme({
 // ];
 
 function App() {
-  const [todos, setTodos] = useState([]);
-
-  
   return (
     <themeProvider theme={theme}>
-      <SnackbarProvider>
-        <div className="App">
-          
-          <TodosContext.Provider value={{ todos, setTodos }}>
+      <TodosProvider>
+        <SnackbarProvider>
+          <div className="App">
             <TodoList />
-          </TodosContext.Provider>
-        </div>
-      </SnackbarProvider>
+          </div>
+        </SnackbarProvider>
+      </TodosProvider>
     </themeProvider>
   );
 }

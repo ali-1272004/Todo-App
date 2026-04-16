@@ -19,10 +19,11 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 // => end Dialog
 
-import { useState, useContext, useEffect, useMemo,useReducer } from "react";
-import { TodosContext } from "../../Contexts/TodosContext";
+import { useState, useEffect, useMemo} from "react";
+import { useTodos } from "../../Contexts/TodosContext";
+import { useDispatch } from "../../Contexts/TodosContext";
 import { useSnackbar } from "../../Contexts/SnackbarContext";
-import TodosReducer from "../../Reducers/TodosReducer";
+
 
 
 import "./TodoList.css";
@@ -31,7 +32,8 @@ import Todo from "../Todo/Todo";
 import { v4 as uuidv4 } from "uuid";
 
 export default function TodoList() {
-  const [todos,dispatch] = useReducer(TodosReducer,[])
+  const todos = useTodos()
+  const dispatch = useDispatch()
   const { handleShowHideSnackbar} = useSnackbar()
   const [dialogTodo, setDialogTodo] = useState(null);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
