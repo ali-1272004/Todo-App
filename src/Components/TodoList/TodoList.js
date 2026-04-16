@@ -19,9 +19,11 @@ import DialogContentText from "@mui/material/DialogContentText";
 import DialogTitle from "@mui/material/DialogTitle";
 // => end Dialog
 
-import { useState, useContext, useEffect, useMemo } from "react";
+import { useState, useContext, useEffect, useMemo,useReducer } from "react";
 import { TodosContext } from "../../Contexts/TodosContext";
 import { useSnackbar } from "../../Contexts/SnackbarContext";
+import TodosReducer from "../../Reducers/TodosReducer";
+
 
 import "./TodoList.css";
 import Todo from "../Todo/Todo";
@@ -29,7 +31,7 @@ import Todo from "../Todo/Todo";
 import { v4 as uuidv4 } from "uuid";
 
 export default function TodoList() {
-  const { todos, setTodos } = useContext(TodosContext);
+  const [todos,dispatch] = useReducer(TodosReducer,[])
   const { handleShowHideSnackbar} = useSnackbar()
   const [dialogTodo, setDialogTodo] = useState(null);
   const [showDeleteDialog, setShowDeleteDialog] = useState(false);
@@ -59,21 +61,12 @@ export default function TodoList() {
 
   // useEffect for handling localStorage
   useEffect(() => {
-    const storedTodos = JSON.parse(localStorage.getItem("todos")) ?? [];
-    setTodos(storedTodos);
+    dispatch({type:"getTodos"})
   }, []);
-
+  
   // Event Handlers
   function handleAddClick() {
-    let newTodo = {
-      id: uuidv4(),
-      title: todoTitle,
-      desc: "",
-      completed: false,
-    };
-    const updatedTodos = [...todos, newTodo];
-    setTodos(updatedTodos);
-    localStorage.setItem("todos", JSON.stringify(updatedTodos));
+    dispatch({type:"addTodo",payload:{title:todoTitle}})
     setTodoTitle("");
     handleShowHideSnackbar("Todo Added Successfully")
   }
@@ -87,9 +80,7 @@ export default function TodoList() {
     setShowDeleteDialog(false);
   }
   function handleDeleteTodo() {
-    const newTodos = todos.filter((t) => t.id !== dialogTodo.id);
-    setTodos(newTodos);
-    localStorage.setItem("todos", JSON.stringify(newTodos));
+    dispatch({type:"deleteTodo",payload:dialogTodo})
     setShowDeleteDialog(false);
     handleShowHideSnackbar("Todo Deleted Successfully")
   }
@@ -102,15 +93,8 @@ export default function TodoList() {
     setDialogTodo(todo);
   }
   function handleUpdateTodo() {
-    const newTodos = todos.map((t) => {
-      if (t.id === dialogTodo.id) {
-        return { ...t, title: dialogTodo.title, desc: dialogTodo.desc };
-      }
-      return t;
-    });
-    setTodos(newTodos);
+    dispatch({type:"updateTodo",payload:dialogTodo})
     setShowUpdateDialog(false);
-    localStorage.setItem("todos", JSON.stringify(newTodos));
     handleShowHideSnackbar("Todo Updated Successfully")
   }
   // == end delete and update handlers ==
